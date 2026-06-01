@@ -146,6 +146,79 @@ Lead_Generator/
     └── search_tool.py              # Custom SerpAPI Google search wrapper
 ```
 
+## Switching LLM Models
+
+The project uses LangChain's model-agnostic interface, so you can swap the underlying LLM without changing any pipeline logic. Only the model instantiation line needs to change.
+
+### OpenAI (default)
+
+```python
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model="gpt-3.5-turbo-0125", temperature=0.5)
+```
+
+Other OpenAI models you can drop in:
+
+| Model | Notes |
+|---|---|
+| `gpt-3.5-turbo-0125` | Default — fast and cost-effective |
+| `gpt-4o` | Higher quality output, better reasoning |
+| `gpt-4-turbo` | Stronger reasoning, larger context window |
+
+### Anthropic Claude
+
+```bash
+pip install langchain-anthropic
+```
+
+```python
+from langchain_anthropic import ChatAnthropic
+
+llm = ChatAnthropic(model="claude-3-5-sonnet-20241022", temperature=0.5)
+```
+
+Set your API key in `.env`:
+```env
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+```
+
+### Google Gemini
+
+```bash
+pip install langchain-google-genai
+```
+
+```python
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+llm = ChatGoogleGenerativeAI(model="gemini-1.5-pro", temperature=0.5)
+```
+
+Set your API key in `.env`:
+```env
+GOOGLE_API_KEY=your_google_api_key_here
+```
+
+### Ollama (local, no API key required)
+
+Run models locally using [Ollama](https://ollama.com):
+
+```bash
+pip install langchain-ollama
+ollama pull llama3
+```
+
+```python
+from langchain_ollama import ChatOllama
+
+llm = ChatOllama(model="llama3", temperature=0.5)
+```
+
+> For the full list of supported providers and models, see the [LangChain Chat Models documentation](https://python.langchain.com/docs/integrations/chat/).
+
+---
+
 ## Sales Prompt
 
 The LLM is given the following role and instructions when generating outreach:
