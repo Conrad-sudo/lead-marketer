@@ -1,4 +1,4 @@
-# Lead Generator
+# Lead Marketer
 
 An AI-powered B2B lead generation tool that discovers company employees on LinkedIn and automatically crafts personalized sales outreach messages using a large language model.
 
